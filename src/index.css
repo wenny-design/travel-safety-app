@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+@theme {
+  --color-teal-primary: #2d9588;
+  --color-teal-light: #e8f5f3;
+  --color-text-primary: #333333;
+
+  /* Vibrant cyan & orange accent palette (Home page refresh) */
+  --color-aqua-accent: #00b4d8;
+  --color-emerald-accent: #0e9f6e;
+  --color-orange-accent: #ff7a00;
+  --color-navy-text: #1e3a8a;
+  --color-forest-text: #0f5132;
+
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-impact: Impact, 'Arial Narrow Bold', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-inter);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Physical screen insets (notch, status bar, home indicator) with sensible
+   minimums so spacing still looks intentional on devices without insets. */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 48px);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 34px);
+}
+
+.pl-safe {
+  padding-left: env(safe-area-inset-left);
+}
+
+.pr-safe {
+  padding-right: env(safe-area-inset-right);
+}
+
+button,
+[role='button'],
+a,
+label[for] {
+  cursor: pointer;
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+.font-impact {
+  font-family: var(--font-impact);
+}
+
+.text-10 {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.text-12 {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.text-14 {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.text-16 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.text-18 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.text-countdown {
+  font-family: var(--font-impact);
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.4em;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+:root {
+  /* Matches the app's mx-auto max-w-md mobile frame, so the sum stays
+     accurate whether the frame is capped at 28rem or fills a narrower viewport. */
+  --carousel-viewport: min(100vw, 28rem);
+  --carousel-card-width: min(calc(var(--carousel-viewport) * 0.85), 320px);
+  --carousel-inset: calc((var(--carousel-viewport) - var(--carousel-card-width)) / 2);
+}
+
+.trip-carousel-track {
+  padding-left: var(--carousel-inset);
+  padding-right: var(--carousel-inset);
+  scroll-behavior: smooth;
+}
+
+.trip-card {
+  width: var(--carousel-card-width);
+}
